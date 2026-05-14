@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skillsmith — Indie SaaS Launch Pack for Claude Code</title>
+<meta name="description" content="8 Claude Code skills that take you from raw idea to first paying customer. Built for indie founders who actually want to ship.">
+<meta property="og:title" content="Skillsmith — Indie SaaS Launch Pack">
+<meta property="og:description" content="8 Claude Code skills for indie founders. Validate → ship → sell.">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --ink: #fafafa;
+    --muted: #a3a3a3;
+    --accent: #facc15;
+    --line: #1a1a1a;
+    --card: #111111;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  .narrow { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  nav .row { display: flex; justify-content: space-between; align-items: center; }
+  .brand {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-size: 20px;
+  }
+  .brand span { color: var(--accent); }
+  nav a.cta {
+    background: var(--accent);
+    color: var(--bg);
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  /* Hero */
+  .hero { padding: 96px 0 64px; text-align: center; }
+  .hero .eyebrow {
+    color: var(--accent);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: 56px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 24px;
+  }
+  .hero h1 .accent { color: var(--accent); }
+  .hero p.sub {
+    color: var(--muted);
+    font-size: 20px;
+    max-width: 620px;
+    margin: 0 auto 40px;
+  }
+  .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    padding: 16px 32px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 17px;
+    transition: transform 0.1s;
+    display: inline-block;
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(250, 204, 21, 0.2); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    padding: 16px 32px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 17px;
+    border: 1px solid var(--line);
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--muted); }
+  .hero .price-tag {
+    margin-top: 24px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .hero .price-tag strong { color: var(--ink); }
+
+  /* Sections */
+  section { padding: 80px 0; border-top: 1px solid var(--line); }
+  h2 {
+    font-size: 36px;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    line-height: 1.15;
+  }
+  h2 .accent { color: var(--accent); }
+  .section-sub { color: var(--muted); font-size: 18px; margin-bottom: 48px; }
+
+  /* Problem section */
+  .problem-list { list-style: none; }
+  .problem-list li {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .problem-list li::before {
+    content: "✗";
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* Skills grid */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 24px;
+    border-radius: 12px;
+  }
+  .skill-card .skill-name {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 8px;
+    font-family: "SF Mono", "JetBrains Mono", Menlo, monospace;
+  }
+  .skill-card .skill-desc {
+    color: var(--muted);
+    font-size: 15px;
+  }
+  @media (max-width: 640px) {
+    .skills-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 40px; }
+    .hero p.sub { font-size: 17px; }
+  }
+
+  /* For/Not for */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .two-col h3 {
+    font-size: 18px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .two-col h3.good { color: var(--accent); }
+  .two-col h3.bad { color: var(--muted); }
+  .two-col ul { list-style: none; }
+  .two-col li {
+    padding: 8px 0;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .two-col .good + ul li::before { content: "→ "; color: var(--accent); }
+  .two-col .bad + ul li::before { content: "× "; color: var(--muted); }
+  @media (max-width: 640px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+
+  /* FAQ */
+  .faq-item {
+    border-bottom: 1px solid var(--line);
+    padding: 24px 0;
+  }
+  .faq-item h3 { font-size: 18px; margin-bottom: 8px; }
+  .faq-item p { color: var(--muted); }
+
+  /* Final CTA */
+  .final {
+    text-align: center;
+    padding: 96px 0;
+    border-top: 1px solid var(--line);
+  }
+  .final h2 { margin-bottom: 24px; }
+  .final p { color: var(--muted); margin-bottom: 32px; font-size: 18px; }
+  .final .price-tag {
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* Footer */
+  footer {
+    padding: 32px 0 48px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    border-top: 1px solid var(--line);
+  }
+  footer a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+  footer a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap row">
+    <div class="brand">Skill<span>smith</span></div>
+    <a href="#buy" class="cta">Get the pack — $19</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="narrow">
+    <div class="eyebrow">For Claude Code users</div>
+    <h1>From idea to first paying customer.<br><span class="accent">8 opinionated skills.</span></h1>
+    <p class="sub">A pack of Claude Code skills that pushes back when you're about to skip validation, underprice, or launch on a Sunday night. Built for indie founders who actually want to ship.</p>
+    <div class="cta-row">
+      <a href="#buy" class="btn-primary">Get the pack — $19</a>
+      <a href="#skills" class="btn-secondary">See what's inside</a>
+    </div>
+    <p class="price-tag"><strong>30-day refund.</strong> Single zip, ~30 KB. No dependencies, no API keys.</p>
+  </div>
+</header>
+
+<section>
+  <div class="narrow">
+    <h2>You keep doing the same things wrong.</h2>
+    <p class="section-sub">Every indie founder ships their 11th project the same way they shipped the 1st. Same loop. Same failure modes. Same zero customers.</p>
+    <ul class="problem-list">
+      <li>Building before validating — 6 weeks of coding, never talked to a buyer.</li>
+      <li>Underpricing by 5x because "I'm just starting out".</li>
+      <li>Launching on Sunday night, alone, with no audience warmed up.</li>
+      <li>Never writing a changelog. Users have no idea you're still shipping.</li>
+      <li>Refusing to do cold outreach because it feels "spammy".</li>
+      <li>Treating "I'd use that" from a friend as a buying signal.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>What's inside.</h2>
+    <p class="section-sub">8 Claude Code skills, each one opinionated about a specific failure mode.</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-name">validate-idea</div>
+        <div class="skill-desc">Refuses to help you build until you've answered 4 questions about your buyer, the pain, and willingness to pay. Outputs a 7-day kill-or-pivot plan.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">customer-interview</div>
+        <div class="skill-desc">Structured discovery calls that surface real demand. Mom-Test methodology. Anti-patterns called out.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">landing-page</div>
+        <div class="skill-desc">Single-file HTML landing, mobile-first, under 50KB. Conversion copy rules baked in. No carousels, no stock photos.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">pricing-page</div>
+        <div class="skill-desc">3-tier pricing with proper anchoring. Pushes back when you're underpricing. Feature comparison table + FAQ.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">mvp-scaffold</div>
+        <div class="skill-desc">Auth + billing + dashboard shell in your stack: Next.js + Supabase, SvelteKit + Lucia, Astro + Hono, or vanilla Node.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">cold-outreach</div>
+        <div class="skill-desc">3-email sequence per prospect. Intro → follow-up → breakup. Founder-led, not spam-tool automation.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">changelog-publish</div>
+        <div class="skill-desc">Reads git log, writes user-facing changelog + Twitter thread + email blurb on every release. 60 seconds end to end.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">launch-checklist</div>
+        <div class="skill-desc">14-day launch plan for Product Hunt, Show HN, Reddit, IH. Timing, copy, asset checklist, day-of panic doc.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="narrow">
+    <h2>Who this is for.</h2>
+    <div class="two-col">
+      <div>
+        <h3 class="good">Built for you if</h3>
+        <ul>
+          <li>You already use Claude Code.</li>
+          <li>You've shipped code, just not a paying product.</li>
+          <li>You're solo or a 2-person team.</li>
+          <li>You're tired of starting projects and never selling them.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="bad">Not for you if</h3>
+        <ul>
+          <li>You don't write code.</li>
+          <li>You have a team of 10+ with enterprise sales.</li>
+          <li>You're brand new and haven't installed Claude Code.</li>
+          <li>You're looking for magic that builds the product for you.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="narrow">
+    <h2>FAQ.</h2>
+    <div class="faq-item">
+      <h3>Why $19?</h3>
+      <p>It's the friction that tells me which skills are actually valuable. Free downloads don't validate anything. If $19 is too much for you, this pack probably isn't going to help — the projects it unlocks should be worth far more.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Do I need a paid Claude account?</h3>
+      <p>No. Skills are plain markdown files that Claude Code reads. Free tier works.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Any API keys, dependencies, or build steps?</h3>
+      <p>None. Skills produce artifacts (plans, copy, HTML, scaffolds) — they don't make external calls.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Will these conflict with my existing custom skills?</h3>
+      <p>Only if you already have a skill with the same name. Each skill lives in its own folder under <code>~/.claude/skills/</code>.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I edit / customize the skills?</h3>
+      <p>Yes. They're plain markdown. Fork freely. If your version is better, send it back.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Refunds?</h3>
+      <p>30 days, no questions. Reply to the Payhip receipt email with "refund please".</p>
+    </div>
+    <div class="faq-item">
+      <h3>Updates?</h3>
+      <p>v2 is free for v1 buyers. Likely next additions: onboarding-emails, churn-recovery, investor-update.</p>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="buy">
+  <div class="narrow">
+    <h2>Stop starting. <span style="color: var(--accent);">Ship something.</span></h2>
+    <p>8 skills. One zip. $19. 30-day refund.</p>
+    <a href="https://payhip.com/skillsmith-co" class="btn-primary">Get the pack</a>
+    <p class="price-tag">Or DM me on Twitter if you want to see one skill in full before buying.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Skillsmith · Crafted Claude Code skill packs for indie builders<br>
+    <a href="https://payhip.com/skillsmith-co">payhip.com/skillsmith-co</a>
+  </div>
+</footer>
+
+</body>
+</html>
